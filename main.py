@@ -8,47 +8,6 @@ class SpriteKind:
     Protección = SpriteKind.create()
     Flier = SpriteKind.create()
     Bumper = SpriteKind.create()
-"""
-
-SALTO
-
-"""
-"""
-
-=====================
-
-"""
-"""
-
-VARIABLES
-
-doble_salto = True
-
-puerta = None
-
-puerta_creada = False
-
-"""
-"""
-
-=====================
-
-"""
-"""
-
-=====================
-
-"""
-"""
-
-COMPROBAR SUELO
-
-"""
-"""
-
-=====================
-
-"""
 # =====================
 
 def on_on_overlap(sprite, otherSprite):
@@ -86,11 +45,18 @@ def setLevelTileMap(level: number):
         tiles.set_tilemap(tilemap("""
             nivel1
             """))
+        programador.set_position(20, 30)
     elif level == 1:
         tiles.set_tilemap(tilemap("""
             nivel2
             """))
         programador.set_position(20, 30)
+    elif level == 2:
+        tiles.set_tilemap(tilemap("""
+            nivel3
+            """))
+        programador.set_position(20, 30)
+        
 # =====================
 
 def on_a_pressed():
@@ -212,7 +178,7 @@ controller.down.on_event(ControllerButtonEvent.PRESSED, on_down_pressed)
 
 # niveles
 def hasNextLevel():
-    return currentLevel < 2
+    return currentLevel < 3
 
 def on_on_overlap4(sprite4, otherSprite3):
     sprites.destroy(otherSprite3)
@@ -228,16 +194,57 @@ def on_on_overlap5(player2, enemy):
     game.game_over(False)
 sprites.on_overlap(SpriteKind.player, SpriteKind.enemy, on_on_overlap5)
 
+"""
+
+SALTO
+
+"""
+"""
+
+=====================
+
+"""
+"""
+
+VARIABLES
+
+doble_salto = True
+
+puerta = None
+
+puerta_creada = False
+
+"""
+"""
+
+=====================
+
+"""
+"""
+
+=====================
+
+"""
+"""
+
+COMPROBAR SUELO
+
+"""
+"""
+
+=====================
+
+"""
 heroFacingLeft = False
 bumper: Sprite = None
 saltos = 0
+currentLevel = 0
 espada: Sprite = None
 invincibilityPeriod = 0
 index = 0
 moneda: Sprite = None
 escudo: Sprite = None
 programador: Sprite = None
-currentLevel = 0
 escudo_activo = False
 escudo_listo = False
 espada_activa = False
@@ -256,10 +263,10 @@ scene.set_background_image(assets.image("""
 # =====================
 # MAPA
 # =====================
-setLevelTileMap(currentLevel)
 programador = sprites.create(assets.image("""
     programador
     """), SpriteKind.player)
+    
 mySprite = sprites.create(img("""
         . . . . . . . . . . . . . . . .
         . . . . . . . . . . . . . . . .
@@ -378,12 +385,14 @@ animation.run_image_animation(programador,
     500,
     True)
 programador.set_position(20, 30)
+setLevelTileMap(currentLevel)
 controller.move_sprite(programador, 100, 0)
 programador.ay = 350
 # La cámara sigue al jugador
 scene.camera_follow_sprite(programador)
 # =====================
 # ENEMIGO
+
 # =====================
 enemigo = sprites.create(img("""
         . . . . . . . . . . . . . . . .
